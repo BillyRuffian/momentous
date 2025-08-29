@@ -25,7 +25,7 @@ class TimersController < ApplicationController
 
     respond_to do |format|
       if @timer.save
-        format.html { redirect_to @timer, notice: 'Timer was successfully created.' }
+        format.html { redirect_to timers_path, notice: 'Timer was successfully created.' }
         format.json { render :show, status: :created, location: @timer }
       else
         format.html { render :new, status: :unprocessable_entity }
@@ -38,7 +38,7 @@ class TimersController < ApplicationController
   def update
     respond_to do |format|
       if @timer.update(timer_params)
-        format.html { redirect_to @timer, notice: 'Timer was successfully updated.', status: :see_other }
+        format.html { redirect_to timers_path, notice: 'Timer was successfully updated.', status: :see_other }
         format.json { render :show, status: :ok, location: @timer }
       else
         format.html { render :edit, status: :unprocessable_entity }

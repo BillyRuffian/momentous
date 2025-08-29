@@ -10,7 +10,18 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_08_29_144729) do
+ActiveRecord::Schema[8.0].define(version: 2025_08_29_154949) do
+  create_table "backgrounds", force: :cascade do |t|
+    t.string "name", null: false
+    t.string "filename", null: false
+    t.text "description"
+    t.boolean "active", default: true, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["active"], name: "index_backgrounds_on_active"
+    t.index ["filename"], name: "index_backgrounds_on_filename", unique: true
+  end
+
   create_table "sessions", force: :cascade do |t|
     t.integer "user_id", null: false
     t.string "ip_address"
@@ -26,6 +37,8 @@ ActiveRecord::Schema[8.0].define(version: 2025_08_29_144729) do
     t.integer "user_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "background_id"
+    t.index ["background_id"], name: "index_timers_on_background_id"
     t.index ["user_id"], name: "index_timers_on_user_id"
   end
 
@@ -34,9 +47,12 @@ ActiveRecord::Schema[8.0].define(version: 2025_08_29_144729) do
     t.string "password_digest", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "role", default: "user", null: false
     t.index ["email_address"], name: "index_users_on_email_address", unique: true
+    t.index ["role"], name: "index_users_on_role"
   end
 
   add_foreign_key "sessions", "users"
+  add_foreign_key "timers", "backgrounds"
   add_foreign_key "timers", "users"
 end

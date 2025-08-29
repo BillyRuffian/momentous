@@ -3,119 +3,87 @@ import { Controller } from "@hotwired/stimulus"
 // Connects to data-controller="page-transitions"
 export default class extends Controller {
   connect() {
+    console.log("Page transitions controller connected")
     this.setupTurboTransitions()
-    this.animateInitialLoad()
+    this.isTransitioning = false
   }
 
   setupTurboTransitions() {
-    // Handle page transitions with Turbo
     document.addEventListener("turbo:before-visit", this.beforeVisit.bind(this))
-    document.addEventListener("turbo:visit", this.visit.bind(this))
-    document.addEventListener("turbo:load", this.load.bind(this))
     document.addEventListener("turbo:before-render", this.beforeRender.bind(this))
+    document.addEventListener("turbo:render", this.render.bind(this))
+    
+    // Also listen for link clicks to ensure we catch navigation
+    document.addEventListener("click", this.handleLinkClick.bind(this))
+  }
+
+  handleLinkClick(event) {
+    const link = event.target.closest('a[href]')
+    if (link && !link.hasAttribute('data-turbo-method') && !link.hasAttribute('target')) {
+      console.log("Link clicked, preparing transition")
+      this.prepareTransition()
+    }
+  }
+
+  prepareTransition() {
+    if (this.isTransitioning) return
+    
+    const main = document.querySelector('main')
+    if (main) {
+      console.log("Starting fade out transition")
+      main.style.transition = 'opacity 500ms ease-out, transform 500ms ease-out'
+      main.style.opacity = '0'
+      main.style.transform = 'translateY(-30px) scale(0.95)'
+    }
   }
 
   beforeVisit(event) {
-    // Fade out current page smoothly
-    document.body.style.transition = "opacity 0.2s ease-out"
-    document.body.style.opacity = "0.7"
-
-    // Add loading class
-    document.body.classList.add("page-loading")
-  }
-
-  visit(event) {
-    // Show loading state
-    document.body.classList.add("turbo-loading")
+    console.log("turbo:before-visit fired")
+    if (this.isTransitioning) return
+    this.isTransitioning = true
+    this.prepareTransition()
   }
 
   beforeRender(event) {
-    // Prepare for new page render
+    console.log("turbo:before-render fired")
+    // Prepare new content to be invisible initially
     const main = document.querySelector('main')
     if (main) {
-      main.classList.add('page-enter')
+      main.style.opacity = '0'
+      main.style.transform = 'translateY(30px) scale(0.95)'
+      main.style.transition = 'none' // Remove transition temporarily
     }
   }
 
-  load(event) {
-    // Clean up loading states
-    document.body.classList.remove("turbo-loading", "page-loading")
-
-    // Ensure main is visible and animate in
-    const main = document.querySelector('main')
-    if (main) {
-      main.classList.remove('page-enter')
-      main.classList.add('page-enter-active')
-
-      // Remove animation class after animation completes
-      setTimeout(() => {
-        main.classList.remove('page-enter-active')
-      }, 300)
-    }
-
-    // Trigger animations for new content
+  render(event) {
+    console.log("turbo:render fired")
+    // Smooth fade in of new content with delay to see the effect
     setTimeout(() => {
-      this.animateNewContent()
+      const main = document.querySelector('main')
+      if (main) {
+        console.log("Starting fade in transition")
+        main.style.transition = 'opacity 600ms ease-out, transform 600ms ease-out'
+        main.style.opacity = '1'
+        main.style.transform = 'translateY(0) scale(1)'
+      }
+      
+      // Clean up transition state
+      setTimeout(() => {
+        this.isTransitioning = false
+        const main = document.querySelector('main')
+        if (main) {
+          main.style.transition = ''
+        }
+        console.log("Transition complete")
+      }, 600)
     }, 100)
   }
 
-  animateInitialLoad() {
-    // Main element uses CSS transitions now, no need to override styles
-
-    // Animate content on initial page load
-    this.animateNewContent()
-  }
-
-  animateNewContent() {
-    // Main element now uses CSS transitions, no need to animate here
-
-    // Animate forms (but not .contents forms)
-    const forms = document.querySelectorAll('form:not(.contents)')
-    forms.forEach((form, index) => {
-      this.animateElement(form, (index + 1) * 100)
-    })
-
-    // Animate timer cards
-    const timers = document.querySelectorAll('[id^="timer_"]')
-    timers.forEach((timer, index) => {
-      this.animateElement(timer, (index + 2) * 100)
-    })
-
-    // Animate notifications
-    const notifications = document.querySelectorAll('[id="notice"], [id="alert"], .notification')
-    notifications.forEach((notification, index) => {
-      this.animateElement(notification, (index + 3) * 100, 'slideFromRight')
-    })
-  }
-
-  animateElement(element, delay = 0, animation = 'fadeUp') {
-    // Skip if reduced motion is preferred
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      return
-    }
-
-    // Set initial state
-    element.style.opacity = "0"
-
-    if (animation === 'fadeUp') {
-      element.style.transform = "translateY(20px)"
-    } else if (animation === 'slideFromRight') {
-      element.style.transform = "translateX(50px)"
-    }
-
-    // Animate in
-    setTimeout(() => {
-      element.style.transition = "opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1), transform 0.4s cubic-bezier(0.4, 0, 0.2, 1)"
-      element.style.opacity = "1"
-      element.style.transform = "translateY(0) translateX(0)"
-    }, delay)
-  }
-
   disconnect() {
-    // Clean up event listeners
+    console.log("Page transitions controller disconnected")
     document.removeEventListener("turbo:before-visit", this.beforeVisit)
-    document.removeEventListener("turbo:visit", this.visit)
-    document.removeEventListener("turbo:load", this.load)
     document.removeEventListener("turbo:before-render", this.beforeRender)
+    document.removeEventListener("turbo:render", this.render)
+    document.removeEventListener("click", this.handleLinkClick)
   }
 }

@@ -1,0 +1,37 @@
+<%= form_with(model: timer, class: 'contents') do |form| %>
+  <% if timer.errors.any? %>
+    <div id="error_explanation" class="bg-red-50 text-red-600 px-6 py-4 font-medium rounded-lg mt-3 border border-red-200">
+      <h2 class="form-label font-semibold mb-3"><%= pluralize(timer.errors.count, 'error') %> prohibited this timer from being saved:</h2>
+
+      <ul class="list-disc ml-6 space-y-1">
+        <% timer.errors.each do |error| %>
+          <li class="text-sm"><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="my-8">
+    <%= form.label :name, 'Timer Name', class: 'form-label block mb-3' %>
+    <%= form.text_field :name, 
+        placeholder: 'e.g., Wedding Day, Vacation, Birthday', 
+        class: ['block w-full shadow-sm rounded-lg border px-4 py-3 text-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200', 
+                {'border-gray-200 focus:border-blue-500': timer.errors[:name].none?, 
+                 'border-red-300 focus:border-red-500 focus:ring-red-500': timer.errors[:name].any?}] %>
+  </div>
+
+  <div class="my-8">
+    <%= form.label :due_at, 'Target Date', class: 'form-label block mb-3' %>
+    <%= form.date_field :due_at, 
+        min: Date.current, 
+        class: ['block w-full shadow-sm rounded-lg border px-4 py-3 text-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200', 
+                {'border-gray-200 focus:border-blue-500': timer.errors[:due_at].none?, 
+                 'border-red-300 focus:border-red-500 focus:ring-red-500': timer.errors[:due_at].any?}] %>
+    <p class="mt-2 text-sm text-gray-500 italic">Select the date you're counting down to</p>
+  </div>
+
+  <div class="flex space-x-4 pt-6">
+    <%= form.submit class: 'button-text flex-1 sm:flex-none rounded-lg px-8 py-4 bg-blue-600 hover:bg-blue-700 text-white font-medium cursor-pointer transition-all duration-200 shadow-lg hover:shadow-xl' %>
+    <%= link_to 'Cancel', timers_path, class: 'button-text flex-1 sm:flex-none text-center rounded-lg px-8 py-4 bg-gray-100 hover:bg-gray-200 text-gray-700 font-medium transition-all duration-200' %>
+  </div>
+<% end %>

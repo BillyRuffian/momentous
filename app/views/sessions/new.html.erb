@@ -1,0 +1,49 @@
+<div class="mx-auto max-w-md w-full">
+  <% if alert = flash[:alert] %>
+    <p class="py-3 px-4 bg-red-50 mb-6 text-red-600 font-medium rounded-lg inline-block border border-red-200" id="alert"><%= alert %></p>
+  <% end %>
+
+  <% if notice = flash[:notice] %>
+    <p class="py-3 px-4 bg-green-50 mb-6 text-green-600 font-medium rounded-lg inline-block border border-green-200" id="notice"><%= notice %></p>
+  <% end %>
+
+  <div class="text-center mb-8">
+    <h1 class="page-title text-4xl">Welcome Back</h1>
+    <p class="page-subtitle">Sign in to access your timers</p>
+  </div>
+
+  <div class="bg-white p-8 rounded-xl shadow-lg border border-gray-100">
+    <%= form_with url: session_url, class: "contents" do |form| %>
+      <div class="my-6">
+        <%= form.label :email_address, 'Email Address', class: 'form-label block mb-3' %>
+        <%= form.email_field :email_address, 
+            required: true, 
+            autofocus: true, 
+            autocomplete: "username", 
+            placeholder: "Enter your email address", 
+            value: params[:email_address], 
+            class: "block w-full shadow-sm rounded-lg border border-gray-200 focus:ring-2 focus:ring-blue-500 focus:border-transparent px-4 py-3 text-lg transition-all duration-200" %>
+      </div>
+
+      <div class="my-6">
+        <%= form.label :password, 'Password', class: 'form-label block mb-3' %>
+        <%= form.password_field :password, 
+            required: true, 
+            autocomplete: "current-password", 
+            placeholder: "Enter your password", 
+            maxlength: 72, 
+            class: "block w-full shadow-sm rounded-lg border border-gray-200 focus:ring-2 focus:ring-blue-500 focus:border-transparent px-4 py-3 text-lg transition-all duration-200" %>
+      </div>
+
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pt-6">
+        <div class="order-2 sm:order-1">
+          <%= link_to "Forgot password?", new_password_path, class: "button-text text-gray-600 hover:text-blue-600 underline hover:no-underline transition-colors duration-200" %>
+        </div>
+        
+        <div class="order-1 sm:order-2">
+          <%= form.submit "Sign In", class: "button-text w-full sm:w-auto rounded-lg px-8 py-4 bg-blue-600 hover:bg-blue-700 text-white font-medium cursor-pointer transition-all duration-200 shadow-lg hover:shadow-xl" %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</div>

@@ -1,0 +1,11 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  name: MyString
+  due_at: 2025-08-29
+  user: one
+
+two:
+  name: MyString
+  due_at: 2025-08-29
+  user: two

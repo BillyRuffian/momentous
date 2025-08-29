@@ -1,0 +1,44 @@
+<div id="<%= dom_id timer %>" 
+     class="w-full sm:w-auto my-5 p-8 bg-white rounded-xl shadow-lg border border-gray-100"
+     data-controller="timer"
+     data-timer-due-date-value="<%= timer.due_at.iso8601 %>">
+  <div class="space-y-6">
+    <div>
+      <h3 class="timer-name mb-3"><%= timer.name %></h3>
+    </div>
+    
+    <div class="text-center">
+      <% if timer.expired? %>
+        <div class="expired-text mb-3" data-timer-target="expired">EXPIRED</div>
+        <div class="date-text text-sm">
+          Due: <%= timer.due_at.strftime('%B %d, %Y') %>
+        </div>
+      <% else %>
+        <div class="countdown-large text-blue-700 mb-3" data-timer-target="countdown">
+          <%= timer.countdown_text %>
+        </div>
+        <div class="date-text text-sm">
+          Until <%= timer.due_at.strftime('%B %d, %Y') %>
+        </div>
+      <% end %>
+    </div>
+    
+    <% countdown_data = timer.countdown %>
+    <% unless countdown_data[:expired] %>
+      <div class="grid grid-cols-3 gap-6 text-center mt-6">
+        <div class="bg-gray-50 rounded-xl p-4 border border-gray-100">
+          <div class="countdown-number text-gray-900" data-timer-target="years"><%= countdown_data[:years] %></div>
+          <div class="countdown-label text-gray-500 mt-2">Years</div>
+        </div>
+        <div class="bg-gray-50 rounded-xl p-4 border border-gray-100">
+          <div class="countdown-number text-gray-900" data-timer-target="months"><%= countdown_data[:months] %></div>
+          <div class="countdown-label text-gray-500 mt-2">Months</div>
+        </div>
+        <div class="bg-gray-50 rounded-xl p-4 border border-gray-100">
+          <div class="countdown-number text-gray-900" data-timer-target="days"><%= countdown_data[:days] %></div>
+          <div class="countdown-label text-gray-500 mt-2">Days</div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</div>

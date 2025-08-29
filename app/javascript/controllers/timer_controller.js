@@ -21,7 +21,7 @@ export default class extends Controller {
   updateCountdown() {
     const dueDate = new Date(this.dueDateValue)
     const today = new Date()
-    
+
     if (dueDate <= today) {
       this.showExpired()
       return
@@ -53,34 +53,66 @@ export default class extends Controller {
   }
 
   updateDisplay(countdown) {
-    if (this.hasYearsTarget) {
-      this.yearsTarget.textContent = countdown.years
-    }
-    if (this.hasMonthsTarget) {
-      this.monthsTarget.textContent = countdown.months
-    }
-    if (this.hasDaysTarget) {
-      this.daysTarget.textContent = countdown.days
+    // Add smooth transition effect
+    const animateCounterChange = (target, newValue) => {
+      if (target && target.textContent !== newValue.toString()) {
+        target.style.transform = 'scale(1.1)'
+        target.style.transition = 'transform 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55)'
+
+        setTimeout(() => {
+          target.textContent = newValue
+          target.style.transform = 'scale(1)'
+        }, 150)
+      }
     }
 
-    // Update countdown text
+    if (this.hasYearsTarget) {
+      animateCounterChange(this.yearsTarget, countdown.years)
+    }
+    if (this.hasMonthsTarget) {
+      animateCounterChange(this.monthsTarget, countdown.months)
+    }
+    if (this.hasDaysTarget) {
+      animateCounterChange(this.daysTarget, countdown.days)
+    }
+
+    // Update countdown text with smooth animation
     if (this.hasCountdownTarget) {
       const parts = []
       if (countdown.years > 0) parts.push(`${countdown.years} ${countdown.years === 1 ? 'year' : 'years'}`)
       if (countdown.months > 0) parts.push(`${countdown.months} ${countdown.months === 1 ? 'month' : 'months'}`)
       if (countdown.days > 0) parts.push(`${countdown.days} ${countdown.days === 1 ? 'day' : 'days'}`)
-      
+
       const text = parts.length > 0 ? parts.join(', ') : 'Today!'
-      this.countdownTarget.textContent = text
+
+      if (this.countdownTarget.textContent !== text) {
+        this.countdownTarget.style.opacity = '0.7'
+        this.countdownTarget.style.transform = 'translateY(-5px)'
+        this.countdownTarget.style.transition = 'all 0.3s ease-out'
+
+        setTimeout(() => {
+          this.countdownTarget.textContent = text
+          this.countdownTarget.style.opacity = '1'
+          this.countdownTarget.style.transform = 'translateY(0)'
+        }, 150)
+      }
     }
   }
 
   showExpired() {
     if (this.hasExpiredTarget) {
       this.expiredTarget.style.display = 'block'
+      this.expiredTarget.style.animation = 'expiredPulse 1s infinite ease-in-out'
     }
     if (this.hasCountdownTarget) {
-      this.countdownTarget.style.display = 'none'
+      this.countdownTarget.style.opacity = '0'
+      this.countdownTarget.style.transform = 'scale(0.8)'
+      setTimeout(() => {
+        this.countdownTarget.style.display = 'none'
+      }, 300)
     }
+
+    // Add expired class to parent element for additional styling
+    this.element.classList.add('expired')
   }
 }

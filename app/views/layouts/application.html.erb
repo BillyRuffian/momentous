@@ -29,10 +29,32 @@
 
   <body class="bg-gradient-to-br from-gray-50 to-blue-50 min-h-screen">
     <!-- Network Status Indicator -->
-    <div id="network-status"></div>
+    <div id="network-status" class="status-indicator"></div>
     
     <main class="container mx-auto py-12 px-6 flex">
       <%= yield %>
     </main>
+    
+    <script>
+      // Ensure page is always visible after DOM loads
+      document.addEventListener('DOMContentLoaded', function() {
+        document.body.style.opacity = '1';
+        const main = document.querySelector('main');
+        if (main) {
+          main.style.opacity = '1';
+          main.style.display = 'flex';
+        }
+      });
+      
+      // Fallback to ensure visibility
+      setTimeout(function() {
+        document.body.style.opacity = '1';
+        const main = document.querySelector('main');
+        if (main) {
+          main.style.opacity = '1';
+          main.style.display = 'flex';
+        }
+      }, 100);
+    </script>
   </body>
 </html>

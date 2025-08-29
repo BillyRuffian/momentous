@@ -1,5 +1,5 @@
 class SessionsController < ApplicationController
-  allow_unauthenticated_access only: %i[ new create ]
+  allow_unauthenticated_access only: %i[ new create dev_login ]
   rate_limit to: 10, within: 3.minutes, only: :create, with: -> { redirect_to new_session_url, alert: 'Try again later.' }
 
   def new
@@ -18,4 +18,19 @@ class SessionsController < ApplicationController
     terminate_session
     redirect_to new_session_path
   end
+
+  def dev_login
+    if Rails.env.development?
+      user = User.first
+      start_new_session_for user
+      redirect_to timers_path, notice: "Logged in as #{user.email_address}"
+    else
+      redirect_to new_session_path
+    end
+  end
+
+  private
+    def after_authentication_url
+      params[:return_to].presence || root_path
+    end
 end

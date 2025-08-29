@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Debug Test</title>
+  <meta charset="utf-8">
+  <style>
+    body { 
+      background: #f0f0f0 !important; 
+      color: #000 !important; 
+      font-family: monospace; 
+      padding: 20px;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <h1 style="color: green;">✓ RAILS SERVER IS WORKING</h1>
+  
+  <h2>Basic Info</h2>
+  <ul>
+    <li>Time: <%= Time.current %></li>
+    <li>Rails: <%= Rails.version %></li>
+    <li>Environment: <%= Rails.env %></li>
+  </ul>
+  
+  <h2>Authentication Test</h2>
+  <p>This page bypasses all authentication.</p>
+  
+  <h2>Navigation</h2>
+  <ul>
+    <li><a href="/session/new">Login Page (might be blank)</a></li>
+    <li><a href="/test">Sessions Test Page</a></li>
+    <li><a href="/dev_login">Dev Login</a></li>
+  </ul>
+  
+  <h2>Instructions</h2>
+  <p>If you can see this page clearly, then:</p>
+  <ol>
+    <li>Rails server is working</li>
+    <li>HTML rendering works</li>
+    <li>The issue is with the login page styling/JavaScript</li>
+  </ol>
+</body>
+</html>

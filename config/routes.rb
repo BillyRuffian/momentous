@@ -2,6 +2,10 @@ Rails.application.routes.draw do
   resources :timers
   resource :session
   resources :passwords, param: :token
+
+  # Quick dev login
+  get 'dev_login' => 'sessions#dev_login' if Rails.env.development?
+
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.

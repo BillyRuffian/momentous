@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Minimal Layout Test</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    
+    <style>
+      body { 
+        background: white !important; 
+        color: black !important; 
+        font-family: Arial !important;
+        opacity: 1 !important;
+        margin: 0;
+        padding: 20px;
+      }
+      main { 
+        opacity: 1 !important; 
+        display: block !important;
+      }
+      * {
+        opacity: 1 !important;
+      }
+    </style>
+  </head>
+
+  <body>
+    <h1>MINIMAL LAYOUT TEST</h1>
+    <main>
+      <%= yield %>
+    </main>
+    
+    <script>
+      console.log('Layout loaded successfully');
+      document.body.style.opacity = '1';
+    </script>
+  </body>
+</html>

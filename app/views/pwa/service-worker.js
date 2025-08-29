@@ -27,7 +27,7 @@ self.addEventListener('install', (event) => {
 // Background Sync - register sync event
 self.addEventListener('sync', (event) => {
   console.log('Background sync triggered:', event.tag);
-  
+
   if (event.tag === 'timer-sync') {
     event.waitUntil(syncTimers());
   }
@@ -36,26 +36,26 @@ self.addEventListener('sync', (event) => {
 // Function to sync pending timer operations
 async function syncTimers() {
   console.log('Starting timer sync...');
-  
+
   try {
     // Open IndexedDB to get pending operations
     const db = await openSyncDB();
     const tx = db.transaction(SYNC_STORE, 'readonly');
     const store = tx.objectStore(SYNC_STORE);
     const pendingOps = await getAllFromStore(store);
-    
+
     console.log('Found pending operations:', pendingOps.length);
-    
+
     for (const operation of pendingOps) {
       try {
         console.log('Syncing operation:', operation);
-        
+
         const response = await fetch(operation.url, {
           method: operation.method,
           headers: operation.headers,
           body: operation.body
         });
-        
+
         if (response.ok) {
           console.log('Operation synced successfully:', operation.id);
           // Remove from pending operations
@@ -67,7 +67,7 @@ async function syncTimers() {
         console.error('Error syncing operation:', operation.id, error);
       }
     }
-    
+
     console.log('Timer sync completed');
   } catch (error) {
     console.error('Background sync failed:', error);
@@ -78,10 +78,10 @@ async function syncTimers() {
 function openSyncDB() {
   return new Promise((resolve, reject) => {
     const request = indexedDB.open('momentous-sync', 1);
-    
+
     request.onerror = () => reject(request.error);
     request.onsuccess = () => resolve(request.result);
-    
+
     request.onupgradeneeded = (event) => {
       const db = event.target.result;
       if (!db.objectStoreNames.contains(SYNC_STORE)) {
@@ -112,7 +112,7 @@ self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') {
     return;
   }
-  
+
   event.respondWith(
     caches.match(event.request)
       .then((response) => {
@@ -121,7 +121,7 @@ self.addEventListener('fetch', (event) => {
           console.log('Serving from cache:', event.request.url);
           return response;
         }
-        
+
         console.log('Fetching from network:', event.request.url);
         return fetch(event.request)
           .then((networkResponse) => {

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Test Page</title>
+  <meta charset="utf-8">
+  <style>
+    body { 
+      background: white !important; 
+      color: black !important; 
+      font-family: Arial, sans-serif; 
+      padding: 20px;
+      margin: 0;
+      opacity: 1 !important;
+      display: block !important;
+    }
+    * {
+      opacity: 1 !important;
+      display: block !important;
+    }
+  </style>
+</head>
+<body>
+  <h1>BASIC TEST PAGE</h1>
+  <p>If you can see this text, the server is responding correctly.</p>
+  <p>Server time: <%= Time.current %></p>
+  
+  <h2>Navigation Test</h2>
+  <p><a href="/session/new">Try login page</a></p>
+  <p><a href="/dev_login">Try dev login</a></p>
+  
+  <h2>Debug Info</h2>
+  <p>Rails env: <%= Rails.env %></p>
+  <p>Request path: <%= request.path %></p>
+</body>
+</html>

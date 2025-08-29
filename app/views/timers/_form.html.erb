@@ -1,4 +1,4 @@
-<%= form_with(model: timer, class: 'contents', data: { controller: 'sync', sync_form_target: 'form' }) do |form| %>
+<%= form_with(model: timer, class: 'contents form-container', data: { controller: 'sync', sync_form_target: 'form' }) do |form| %>
   <% if timer.errors.any? %>
     <div id="error_explanation" class="bg-red-50 text-red-600 px-6 py-4 font-medium rounded-lg mt-3 border border-red-200">
       <h2 class="form-label font-semibold mb-3"><%= pluralize(timer.errors.count, 'error') %> prohibited this timer from being saved:</h2>
@@ -31,7 +31,7 @@
   </div>
 
   <div class="flex space-x-4 pt-6">
-    <%= form.submit class: 'button-text flex-1 sm:flex-none rounded-lg px-8 py-4 bg-blue-600 hover:bg-blue-700 text-white font-medium cursor-pointer transition-all duration-200 shadow-lg hover:shadow-xl' %>
-    <%= link_to 'Cancel', timers_path, class: 'button-text flex-1 sm:flex-none text-center rounded-lg px-8 py-4 bg-gray-100 hover:bg-gray-200 text-gray-700 font-medium transition-all duration-200' %>
+    <%= form.submit class: 'button-text flex-1 sm:flex-none rounded-lg px-8 py-4 bg-blue-600 hover:bg-blue-700 text-white font-medium cursor-pointer transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-1' %>
+    <%= link_to 'Cancel', timers_path, class: 'button-text flex-1 sm:flex-none text-center rounded-lg px-8 py-4 bg-gray-100 hover:bg-gray-200 text-gray-700 font-medium transition-all duration-300 transform hover:-translate-y-1' %>
   </div>
 <% end %>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Simple Login</title>
+  <meta charset="utf-8">
+  <style>
+    body { 
+      background: white; 
+      color: black; 
+      font-family: Arial; 
+      padding: 20px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Simple Login (No CSS/JS)</h1>
+  
+  <%= form_with url: session_url, local: true do |form| %>
+    <div>
+      <%= form.label :email_address %>
+      <%= form.email_field :email_address, required: true %>
+    </div>
+    
+    <div>
+      <%= form.label :password %>
+      <%= form.password_field :password, required: true %>
+    </div>
+    
+    <div>
+      <%= form.submit "Sign In" %>
+    </div>
+  <% end %>
+  
+  <p><a href="/debug">Back to debug page</a></p>
+</body>
+</html>

@@ -13,8 +13,33 @@
 :root {
   --font-display: 'Playfair Display', Georgia, serif;
   --font-body: 'Crimson Text', Georgia, serif;
+
+  /* Animation Variables */
+  --transition-fast: 0.15s ease-out;
+  --transition-normal: 0.3s ease-out;
+  --transition-slow: 0.5s ease-out;
+  --transition-elastic: 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  --transition-smooth: 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 
+/* Global Animation Settings */
+* {
+  transition: all var(--transition-fast);
+}
+
+/* Disable animations for reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Page Transitions */
 body {
   font-family: var(--font-body);
   font-size: 1.125rem;
@@ -22,29 +47,302 @@ body {
   font-weight: 400;
   color: #1f2937;
   background-color: #fefefe;
+  opacity: 1;
 }
 
-h1, h2, h3, h4, h5, h6 {
+@keyframes fadeInPage {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Content Animations */
+main {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes slideInFromBottom {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Timer Card Animations */
+.timer-card {
+  transition: all var(--transition-normal);
+  animation: slideInCard var(--transition-smooth) ease-out both;
+}
+
+.timer-card:nth-child(1) {
+  animation-delay: 0.1s;
+}
+
+.timer-card:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.timer-card:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+.timer-card:nth-child(4) {
+  animation-delay: 0.4s;
+}
+
+.timer-card:nth-child(5) {
+  animation-delay: 0.5s;
+}
+
+@keyframes slideInCard {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.timer-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+/* Button Animations */
+button,
+.button,
+[type="submit"],
+a[class*="button"],
+.btn {
+  transition: all var(--transition-normal);
+  transform: translateY(0);
+}
+
+button:hover,
+.button:hover,
+[type="submit"]:hover,
+a[class*="button"]:hover,
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+button:active,
+.button:active,
+[type="submit"]:active,
+a[class*="button"]:active,
+.btn:active {
+  transform: translateY(0);
+  transition: all var(--transition-fast);
+}
+
+/* Form Animations */
+input,
+textarea,
+select {
+  transition: all var(--transition-normal);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  transform: scale(1.02);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+/* Countdown Number Animations */
+.countdown-number {
+  transition: all var(--transition-elastic);
+  animation: pulseCountdown 2s infinite ease-in-out;
+}
+
+@keyframes pulseCountdown {
+
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+/* Text Animations */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   font-family: var(--font-display);
   font-weight: 600;
   line-height: 1.2;
   color: #111827;
+  animation: slideInFromLeft var(--transition-smooth) ease-out both;
 }
 
+@keyframes slideInFromLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Notification Animations */
+.notification,
+.alert,
+.notice {
+  animation: slideInNotification var(--transition-elastic) ease-out both;
+}
+
+@keyframes slideInNotification {
+  from {
+    opacity: 0;
+    transform: translateX(100%) scale(0.8);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+/* Modal/Form Animations */
+.modal,
+.form-container {
+  animation: modalSlideIn var(--transition-smooth) ease-out both;
+}
+
+@keyframes modalSlideIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9) translateY(-20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Loading States */
+.loading {
+  position: relative;
+  overflow: hidden;
+}
+
+.loading::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    left: -100%;
+  }
+
+  100% {
+    left: 100%;
+  }
+}
+
+/* Expired Timer Animation */
+.expired {
+  animation: expiredPulse 1s infinite ease-in-out;
+}
+
+@keyframes expiredPulse {
+
+  0%,
+  100% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+
+  50% {
+    transform: scale(1.05);
+    filter: brightness(1.1);
+  }
+}
+
+/* Status Indicator Animations */
+.status-indicator {
+  transition: all var(--transition-normal);
+  animation: statusSlideIn var(--transition-elastic) ease-out both;
+}
+
+@keyframes statusSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-50px) scale(0.8);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+/* Turbo Navigation Transitions */
+html.turbo-progress-bar {
+  position: relative;
+}
+
+.turbo-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  background: linear-gradient(to right, #3b82f6, #1d4ed8);
+  z-index: 9999;
+  transition: width var(--transition-normal) ease-out;
+}
+
+/* Typography with enhanced animations */
 h1 {
   font-size: 3rem;
   font-weight: 700;
   margin-bottom: 1rem;
+  animation-delay: 0.1s;
 }
 
 h2 {
   font-size: 2.5rem;
   font-weight: 600;
+  animation-delay: 0.2s;
 }
 
 h3 {
   font-size: 1.875rem;
   font-weight: 600;
+  animation-delay: 0.3s;
 }
 
 .timer-name {
@@ -52,6 +350,7 @@ h3 {
   font-size: 1.5rem;
   font-weight: 600;
   color: #111827;
+  transition: all var(--transition-normal);
 }
 
 .countdown-large {
@@ -74,6 +373,7 @@ h3 {
   font-weight: 400;
   text-transform: uppercase;
   letter-spacing: 0.1em;
+  transition: all var(--transition-normal);
 }
 
 .page-title {
@@ -90,6 +390,19 @@ h3 {
   font-style: italic;
   color: #6b7280;
   margin-bottom: 2rem;
+  animation: slideInFromRight var(--transition-smooth) ease-out 0.4s both;
+}
+
+@keyframes slideInFromRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
 }
 
 .form-label {
@@ -97,6 +410,7 @@ h3 {
   font-size: 1rem;
   font-weight: 500;
   color: #374151;
+  transition: all var(--transition-normal);
 }
 
 .button-text {
@@ -110,6 +424,7 @@ h3 {
   font-family: var(--font-body);
   font-style: italic;
   color: #6b7280;
+  transition: all var(--transition-normal);
 }
 
 .expired-text {

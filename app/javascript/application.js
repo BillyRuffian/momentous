@@ -27,14 +27,14 @@ window.addEventListener('load', updateNetworkStatus);
 console.log('Checking service worker support...');
 if ('serviceWorker' in navigator) {
   console.log('Service Worker supported');
-  
+
   // Try to register immediately for testing
   console.log('Attempting immediate registration...');
   navigator.serviceWorker.register('/service-worker')
     .then((registration) => {
       console.log('SW registered immediately: ', registration);
       console.log('SW scope: ', registration.scope);
-      
+
       // Listen for service worker updates
       registration.addEventListener('updatefound', () => {
         const newWorker = registration.installing;
@@ -48,7 +48,7 @@ if ('serviceWorker' in navigator) {
     .catch((registrationError) => {
       console.error('SW immediate registration failed: ', registrationError);
     });
-  
+
   window.addEventListener('load', () => {
     console.log('Window loaded, registering service worker...');
     navigator.serviceWorker.register('/service-worker')

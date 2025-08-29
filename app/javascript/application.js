@@ -9,11 +9,11 @@ function updateNetworkStatus() {
   const statusElement = document.getElementById('network-status');
   if (statusElement) {
     if (navigator.onLine) {
-      statusElement.className = 'fixed top-4 left-4 bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm z-50';
-      statusElement.textContent = '🟢 Online';
+      statusElement.className = 'fixed bottom-6 right-6 bg-green-100 text-green-800 px-2 py-1 rounded-full text-xs z-30';
+      statusElement.textContent = '🟢';
     } else {
-      statusElement.className = 'fixed top-4 left-4 bg-red-100 text-red-800 px-3 py-1 rounded-full text-sm z-50';
-      statusElement.textContent = '🔴 Offline';
+      statusElement.className = 'fixed bottom-6 right-6 bg-red-100 text-red-800 px-2 py-1 rounded-full text-xs z-30';
+      statusElement.textContent = '🔴';
     }
   }
 }

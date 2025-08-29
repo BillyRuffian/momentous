@@ -1,5 +1,5 @@
 <div id="<%= dom_id timer %>" 
-     class="w-full sm:w-auto my-5 p-8 bg-white rounded-xl shadow-lg border border-gray-100 transition-all duration-300 hover:shadow-2xl <%= 'expired' if timer.expired? %>"
+     class="w-full sm:w-auto my-5 p-8 rounded-xl shadow-lg border transition-all duration-300 hover:shadow-2xl <%= timer.background_classes %> <%= 'expired' if timer.expired? %>"
      data-controller="timer"
      data-timer-due-date-value="<%= timer.due_at.iso8601 %>">
   <div class="space-y-6">
@@ -25,18 +25,18 @@
     
     <% countdown_data = timer.countdown %>
     <% unless countdown_data[:expired] %>
-      <div class="grid grid-cols-3 gap-6 text-center mt-6">
-        <div class="bg-gray-50 rounded-xl p-4 border border-gray-100">
-          <div class="countdown-number text-gray-900" data-timer-target="years"><%= countdown_data[:years] %></div>
-          <div class="countdown-label text-gray-500 mt-2">Years</div>
+      <div class="grid grid-cols-3 gap-1 sm:gap-2 md:gap-4 lg:gap-6 text-center mt-6">
+        <div class="rounded-md sm:rounded-lg lg:rounded-xl p-1 sm:p-2 md:p-3 lg:p-4 border <%= timer.countdown_box_classes %>">
+          <div class="countdown-number text-gray-900 text-sm sm:text-lg md:text-xl lg:text-2xl font-bold leading-tight" data-timer-target="years"><%= countdown_data[:years] %></div>
+          <div class="countdown-label text-gray-500 mt-0.5 sm:mt-1 md:mt-2 text-[9px] sm:text-xs md:text-sm leading-tight px-0.5">YRS</div>
         </div>
-        <div class="bg-gray-50 rounded-xl p-4 border border-gray-100">
-          <div class="countdown-number text-gray-900" data-timer-target="months"><%= countdown_data[:months] %></div>
-          <div class="countdown-label text-gray-500 mt-2">Months</div>
+        <div class="rounded-md sm:rounded-lg lg:rounded-xl p-1 sm:p-2 md:p-3 lg:p-4 border <%= timer.countdown_box_classes %>">
+          <div class="countdown-number text-gray-900 text-sm sm:text-lg md:text-xl lg:text-2xl font-bold leading-tight" data-timer-target="months"><%= countdown_data[:months] %></div>
+          <div class="countdown-label text-gray-500 mt-0.5 sm:mt-1 md:mt-2 text-[9px] sm:text-xs md:text-sm leading-tight px-0.5">MOS</div>
         </div>
-        <div class="bg-gray-50 rounded-xl p-4 border border-gray-100">
-          <div class="countdown-number text-gray-900" data-timer-target="days"><%= countdown_data[:days] %></div>
-          <div class="countdown-label text-gray-500 mt-2">Days</div>
+        <div class="rounded-md sm:rounded-lg lg:rounded-xl p-1 sm:p-2 md:p-3 lg:p-4 border <%= timer.countdown_box_classes %>">
+          <div class="countdown-number text-gray-900 text-sm sm:text-lg md:text-xl lg:text-2xl font-bold leading-tight" data-timer-target="days"><%= countdown_data[:days] %></div>
+          <div class="countdown-label text-gray-500 mt-0.5 sm:mt-1 md:mt-2 text-[9px] sm:text-xs md:text-sm leading-tight px-0.5">DAYS</div>
         </div>
       </div>
     <% end %>

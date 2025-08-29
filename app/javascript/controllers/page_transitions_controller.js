@@ -12,7 +12,7 @@ export default class extends Controller {
     document.addEventListener("turbo:before-visit", this.beforeVisit.bind(this))
     document.addEventListener("turbo:before-render", this.beforeRender.bind(this))
     document.addEventListener("turbo:render", this.render.bind(this))
-    
+
     // Also listen for link clicks to ensure we catch navigation
     document.addEventListener("click", this.handleLinkClick.bind(this))
   }
@@ -27,7 +27,7 @@ export default class extends Controller {
 
   prepareTransition() {
     if (this.isTransitioning) return
-    
+
     const main = document.querySelector('main')
     if (main) {
       console.log("Starting fade out transition")
@@ -66,7 +66,7 @@ export default class extends Controller {
         main.style.opacity = '1'
         main.style.transform = 'translateY(0) scale(1)'
       }
-      
+
       // Clean up transition state
       setTimeout(() => {
         this.isTransitioning = false

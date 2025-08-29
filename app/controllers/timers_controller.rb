@@ -12,6 +12,11 @@ class TimersController < ApplicationController
 
   # GET /timers/new
   def new
+    if Current.user.timer_limit_reached?
+      redirect_to timers_path, alert: "You've reached the maximum of #{Timer::MAX_TIMERS_PER_USER} timers. Please delete some timers before creating new ones."
+      return
+    end
+
     @timer = Timer.new
   end
 
@@ -65,6 +70,6 @@ class TimersController < ApplicationController
 
     # Only allow a list of trusted parameters through.
     def timer_params
-      params.expect(timer: [ :name, :due_at ])
+      params.expect(timer: [ :name, :due_at, :background_color ])
     end
 end

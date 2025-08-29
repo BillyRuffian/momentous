@@ -1,7 +1,12 @@
 Rails.application.routes.draw do
   resources :timers
   resource :session
+  resource :registration, only: [ :new, :create ]
   resources :passwords, param: :token
+
+  # Authenticated user password change
+  get 'account/password/edit' => 'user_passwords#edit', as: :edit_user_password
+  patch 'account/password' => 'user_passwords#update', as: :user_password
 
   # Quick dev login
   get 'dev_login' => 'sessions#dev_login' if Rails.env.development?

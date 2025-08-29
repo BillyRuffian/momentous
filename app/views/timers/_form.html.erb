@@ -8,6 +8,12 @@
           <li class="text-sm"><%= error.full_message %></li>
         <% end %>
       </ul>
+      
+      <% if timer.errors[:base].any? { |msg| msg.include?('maximum') } %>
+        <div class="mt-4 p-3 bg-red-100 rounded-lg border border-red-200">
+          <p class="text-sm font-medium text-red-800">💡 <strong>Tip:</strong> Go back to your timers and delete some that you no longer need, then try creating this timer again.</p>
+        </div>
+      <% end %>
     </div>
   <% end %>
 
@@ -28,6 +34,24 @@
                 {'border-gray-200 focus:border-blue-500': timer.errors[:due_at].none?, 
                  'border-red-300 focus:border-red-500 focus:ring-red-500': timer.errors[:due_at].any?}] %>
     <p class="mt-2 text-sm text-gray-500 italic">Select the date you're counting down to</p>
+  </div>
+
+  <div class="my-8">
+    <%= form.label :background_color, 'Background Color', class: 'form-label block mb-3' %>
+    <div class="grid grid-cols-5 gap-3">
+      <% Timer::BACKGROUND_COLORS.each do |color_key, color_config| %>
+        <label class="relative cursor-pointer group">
+          <%= form.radio_button :background_color, color_key, 
+              class: 'sr-only peer', 
+              checked: (timer.background_color == color_key || (timer.background_color.blank? && color_key == 'white')) %>
+          <div class="w-12 h-12 rounded-xl border-2 transition-all duration-200 <%= color_config[:class] %> <%= color_config[:border] %> group-hover:scale-110 group-hover:shadow-lg peer-checked:ring-2 peer-checked:ring-blue-500 peer-checked:ring-offset-2">
+            <div class="w-full h-full rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-200 bg-black/5"></div>
+          </div>
+          <p class="text-xs text-center mt-1 text-gray-600 font-medium"><%= color_config[:name] %></p>
+        </label>
+      <% end %>
+    </div>
+    <p class="mt-2 text-sm text-gray-500 italic">Choose a background color for your timer card</p>
   </div>
 
   <div class="flex space-x-4 pt-6">

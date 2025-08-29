@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_08_29_154949) do
+ActiveRecord::Schema[8.0].define(version: 2025_08_29_185916) do
   create_table "backgrounds", force: :cascade do |t|
     t.string "name", null: false
     t.string "filename", null: false
@@ -38,6 +38,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_08_29_154949) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.integer "background_id"
+    t.string "background_color"
     t.index ["background_id"], name: "index_timers_on_background_id"
     t.index ["user_id"], name: "index_timers_on_user_id"
   end
